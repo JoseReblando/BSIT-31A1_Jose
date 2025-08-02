@@ -1,0 +1,31 @@
+﻿@model Library
+
+@{
+    ViewData["Title"] = "Library Index";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+
+@if (Model.Books != null && Model.Books.Count > 0)
+{
+    <ul>
+        @foreach (var book in Model.Books)
+        {
+            <li>
+                <strong>Title:</strong> @book.Title <br />
+                <strong>Author:</strong> @book.Author.Name <br />
+                <strong>Last Borrowed:</strong> @(book.LastBorrowed?.ToString("yyyy-MM-dd") ?? "Never borrowed") <br />
+                <strong>Last Returned:</strong> @(book.LastReturned?.ToString("yyyy-MM-dd") ?? "Never returned") <br />
+                <hr />
+            </li>
+        }
+
+        <p>Hellow</p>
+
+    </ul>
+}
+else
+{
+    <p>No books in the library.</p>
+}
